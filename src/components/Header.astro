@@ -138,12 +138,40 @@ import Button from './Button.astro';
     STAR_LAYERS.forEach(resizeLayer);
   };
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rafId = null;
+  let lastTime = 0;
+
   const animate = (time) => {
+    lastTime = time;
     const t = time / 1000;
     STAR_LAYERS.forEach((layer) => drawLayer(layer, t));
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
   };
 
+  const start = () => {
+    if (reduceMotion || rafId !== null) return;
+    rafId = requestAnimationFrame(animate);
+  };
+
+  const stop = () => {
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    rafId = null;
+  };
+
+  const drawStatic = () => STAR_LAYERS.forEach((layer) => drawLayer(layer, lastTime / 1000));
+
   resizeAll();
-  requestAnimationFrame(animate);
+  drawStatic();
+
+  // Canvas size must follow the header, otherwise stars stretch after a resize
+  new ResizeObserver(() => {
+    resizeAll();
+    drawStatic();
+  }).observe(header);
+
+  // No point drawing stars nobody can see
+  new IntersectionObserver(([entry]) => {
+    entry.isIntersecting ? start() : stop();
+  }).observe(header);
 </script>

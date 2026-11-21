@@ -1,4 +1,12 @@
 ---
+import CookieBanner from '../components/CookieBanner.astro';
+import '@fontsource/chakra-petch/400.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import 'aos/dist/aos.css';
 import '../styles/global.css';
 ---
 
@@ -13,40 +21,7 @@ import '../styles/global.css';
     />
     <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
 
-    <link rel='preconnect' href='https://fonts.googleapis.com' />
-    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
-    <link
-      rel='preload'
-      as='style'
-      href='https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap'
-    />
-    <link
-      rel='stylesheet'
-      href='https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap'
-      media='print'
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel='stylesheet'
-        href='https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap'
-      />
-    </noscript>
-
-    <link
-      rel='preload'
-      as='style'
-      href='https://unpkg.com/aos@next/dist/aos.css'
-    />
-    <link
-      rel='stylesheet'
-      href='https://unpkg.com/aos@next/dist/aos.css'
-      media='print'
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link rel='stylesheet' href='https://unpkg.com/aos@next/dist/aos.css' />
-    </noscript>
+    <meta name='theme-color' content='#07080d' />
 
     <link rel='canonical' href='https://piotrlabiak.pl/' />
     <link rel='sitemap' href='/sitemap-index.xml' />
@@ -73,47 +48,26 @@ import '../styles/global.css';
 
     <title>Piotr Łabiak - Frontend Developer</title>
 
-    <script is:inline type='text/javascript'>
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = 'https://www.clarity.ms/tag/' + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, 'clarity', 'script', 'v96cdmcv8b');
-    </script>
   </head>
   <body class='grain'>
     <div class='bg-grid' aria-hidden='true'></div>
     <slot />
+    <CookieBanner />
 
-    <script src='https://unpkg.com/aos@next/dist/aos.js' defer></script>
-    <script is:inline>
+    <script>
+      import AOS from 'aos';
+
       const isMobileFirefoxAndroid =
-        typeof navigator !== 'undefined' &&
         /Android/i.test(navigator.userAgent) &&
         /Firefox/i.test(navigator.userAgent);
 
-      document.addEventListener('DOMContentLoaded', () => {
-        AOS.init({
-          once: true,
-          duration: 600,
-          easing: 'ease-out-quart',
-          disable: () => {
-            return (
-              window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-              isMobileFirefoxAndroid // Disable on Firefox for Android due to performance issues
-            );
-          },
-        });
-
-        document.addEventListener('astro:after-swap', () => AOS.refreshHard());
-        document.addEventListener('astro:page-load', () => AOS.refresh());
+      AOS.init({
+        once: true,
+        duration: 500,
+        easing: 'ease-out-quart',
+        disable: () =>
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          isMobileFirefoxAndroid, // Firefox for Android has performance issues with AOS
       });
     </script>
   </body>
@@ -124,10 +78,11 @@ import '../styles/global.css';
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    overflow-x: hidden;
   }
 
   html {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
     height: 100%;
     background: var(--bg);
     color: var(--text);
@@ -141,7 +96,7 @@ import '../styles/global.css';
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .grain::before {

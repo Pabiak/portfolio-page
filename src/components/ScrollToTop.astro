@@ -5,10 +5,9 @@ import { Icon } from 'astro-icon/components';
 <button
   name='scrollToTop'
   id='scroll-to-top'
-  aria-label='Scroll to top'
-  class='flex items-center justify-center w-15 h-15 rounded-full bg-[var(--bg)] border border-[var(--primary)] text-white shadow-[var(--glow-muted)] fixed bottom-5 right-5 cursor-pointer tansition-all duration-300 hover:scale-105 opacity-0 pointer-events-none z-10'
+  aria-label='Przewiń do góry'
+  class='flex items-center justify-center w-15 h-15 rounded-full bg-[var(--bg)] border border-[var(--primary)] text-white shadow-[var(--glow-muted)] fixed bottom-5 right-5 cursor-pointer transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-105 active:scale-[0.97] opacity-0 pointer-events-none z-10'
 >
-  <span class='sr-only'>Scroll to top</span>
   <Icon name='tabler:arrow-up' class='w-7 h-7' />
 </button>
 

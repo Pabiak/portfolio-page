@@ -10,6 +10,13 @@ const year = new Date().getFullYear();
     <span id='copyright-year'>{year}</span>, piotrlabiak.pl Wszelkie prawa
     zastrzeżone
   </div>
+  <button
+    type='button'
+    data-cookie-revoke
+    class='hidden mt-3 text-sm underline underline-offset-4 cursor-pointer hover:text-[var(--text)] transition-colors'
+  >
+    Wycofaj zgodę na cookies
+  </button>
 </footer>
 
 <script is:inline>

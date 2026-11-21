@@ -1,0 +1,143 @@
+---
+import Button from './Button.astro';
+---
+
+<div
+  id='cookie-banner'
+  class='cookie-banner hidden fixed z-30 bottom-[max(1rem,env(safe-area-inset-bottom))] inset-x-4 mx-auto max-w-[560px]'
+  role='region'
+  aria-label='Zgoda na pliki cookies'
+>
+  <div
+    class='panel p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4'
+  >
+    <p class='text-[var(--muted)] text-sm leading-relaxed'>
+      Strona używa plików cookies (Microsoft Clarity) do analizy ruchu.
+      Klikając „Akceptuję”, zgadzasz się na ich użycie.
+      <a
+        class='underline underline-offset-4 hover:text-[var(--text)]'
+        href='https://privacy.microsoft.com/privacystatement'
+        target='_blank'
+        rel='noopener noreferrer'>Więcej</a
+      >
+    </p>
+    <Button id='cookie-accept' class='!py-3 sm:!w-auto shrink-0'>Akceptuję</Button>
+  </div>
+</div>
+
+<style>
+  .cookie-banner {
+    transition:
+      opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .cookie-banner[data-open] {
+    transition-duration: 300ms;
+  }
+
+  @starting-style {
+    .cookie-banner[data-open] {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  .cookie-banner[data-leaving] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+</style>
+
+<script>
+  const STORAGE_KEY = 'cookie-consent'; // 'granted' once accepted
+  const CLARITY_ID = 'v96cdmcv8b';
+
+  const banner = document.getElementById('cookie-banner')!;
+
+  const readConsent = () => {
+    try {
+      return localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  };
+
+  const saveConsent = (value: 'granted') => {
+    try {
+      localStorage.setItem(STORAGE_KEY, value);
+    } catch {
+      // Storage blocked: the choice applies to this visit only
+    }
+  };
+
+  let clarityLoaded = false;
+  const loadClarity = () => {
+    if (clarityLoaded) return;
+    clarityLoaded = true;
+    const w = window as any;
+    w.clarity =
+      w.clarity ||
+      function (...args: unknown[]) {
+        (w.clarity.q = w.clarity.q || []).push(args);
+      };
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.clarity.ms/tag/${CLARITY_ID}`;
+    document.head.appendChild(script);
+  };
+
+  const clearClarityCookies = () => {
+    const host = location.hostname;
+    const domains = ['', host, `.${host.replace(/^www\./, '')}`];
+    for (const name of ['_clck', '_clsk', 'CLID', 'ANONCHK', 'MR', 'MUID', 'SM']) {
+      for (const domain of domains) {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+      }
+    }
+  };
+
+  const open = () => {
+    banner.removeAttribute('data-leaving');
+    banner.classList.remove('hidden');
+    banner.setAttribute('data-open', '');
+  };
+
+  const close = () => {
+    banner.removeAttribute('data-open');
+    banner.setAttribute('data-leaving', '');
+    setTimeout(() => {
+      banner.classList.add('hidden');
+      banner.removeAttribute('data-leaving');
+    }, 200);
+  };
+
+  document.getElementById('cookie-accept')!.addEventListener('click', () => {
+    saveConsent('granted');
+    loadClarity();
+    showRevoke();
+    close();
+  });
+
+  // Withdrawing consent must stay possible (GDPR art. 7(3)) - link in the footer
+  const revokeLinks = document.querySelectorAll<HTMLElement>('[data-cookie-revoke]');
+  revokeLinks.forEach((el) =>
+    el.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      clearClarityCookies();
+      // A running Clarity script can't be unloaded - reload so it's gone
+      location.reload();
+    }),
+  );
+
+  const showRevoke = () => revokeLinks.forEach((el) => el.classList.remove('hidden'));
+
+  if (readConsent() === 'granted') {
+    loadClarity();
+    showRevoke();
+  } else {
+    open();
+  }
+</script>

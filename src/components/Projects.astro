@@ -1,26 +1,20 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Button from './Button.astro';
 import { Icon } from 'astro-icon/components';
 
-const raw = await getCollection('projects');
-const projects = raw
-  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
-  .map((p) => {
-    const img = p.data.image;
-    const image = img;
-    const imageAlt = p.data.imageAlt ?? '';
-    const live = p.data.live ?? null;
-    const repository = p.data.repository ?? null;
-    return { ...p, data: { ...p.data, image, imageAlt, live, repository } };
-  });
+const projects = await Promise.all(
+  (await getCollection('projects'))
+    .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
+    .map(async (p) => ({
+      ...p,
+      // Tiny version for the blurred section background - full-size is wasted under blur
+      bgSrc: (await getImage({ src: p.data.image, width: 64, format: 'webp' })).src,
+    })),
+);
 ---
 
-<link
-  rel='stylesheet'
-  href='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css'
-/>
 <style>
   .swiper-slide {
     height: auto;
@@ -31,12 +25,12 @@ const projects = raw
 
 <section
   id='projects'
-  class='w-full px-[clamp(3rem,_6vw,_6rem)] my-20 relative w-[min(var(--container), 92vw)] mx-auto py-10'
+  class='w-full max-w-[var(--container)] px-[clamp(3rem,_6vw,_6rem)] my-20 relative mx-auto py-10'
 >
   <div
     id='projects-bg'
     class='absolute inset-0 bg-center bg-no-repeat bg-cover blur-xl opacity-60 -z-[1] transition-all duration-700 ease-in-out'
-    style={`background-image:url('${projects[0]?.data.image.src}')`}
+    style={`background-image:url('${projects[0]?.bgSrc}')`}
   >
   </div>
 
@@ -50,14 +44,14 @@ const projects = raw
     <div class='flex items-center justify-center gap-3'>
       <button
         id='swiper-prev-mobile'
-        aria-label='Previous project'
-        class='lg:hidden bg-[var(--bg)] rounded-full border border-solid border-[var(--primary)] shadow-[var(--glow-green)] w-10 h-10 cursor-pointer flex items-center justify-center active:scale-95 transition-transform'
+        aria-label='Poprzedni projekt'
+        class='lg:hidden bg-[var(--bg)] rounded-full border border-solid border-[var(--primary)] shadow-[var(--glow-green)] w-10 h-10 cursor-pointer flex items-center justify-center active:scale-[0.97] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]'
         ><Icon name='tabler:arrow-left' class='w-5 h-5' /></button
       >
       <button
         id='swiper-next-mobile'
-        aria-label='Next project'
-        class='lg:hidden bg-[var(--bg)] rounded-full border border-solid border-[var(--primary)] shadow-[var(--glow-green)] w-10 h-10 cursor-pointer flex items-center justify-center active:scale-95 transition-transform'
+        aria-label='Następny projekt'
+        class='lg:hidden bg-[var(--bg)] rounded-full border border-solid border-[var(--primary)] shadow-[var(--glow-green)] w-10 h-10 cursor-pointer flex items-center justify-center active:scale-[0.97] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]'
         ><Icon name='tabler:arrow-right' class='w-5 h-5' /></button
       >
     </div>
@@ -71,7 +65,7 @@ const projects = raw
             <div class='swiper-slide transition-opacity duration-300'>
               <article
                 class='flex flex-col h-full w-full max-w-[1000px]'
-                data-image={p.data.image.src}
+                data-image={p.bgSrc}
               >
                 <figure
                   class='rounded-tl-2xl rounded-tr-2xl overflow-hidden grid place-items-center
@@ -143,20 +137,20 @@ const projects = raw
 
     <button
       id='swiper-prev-desktop'
-      aria-label='Previous project'
+      aria-label='Poprzedni projekt'
       class='hidden lg:grid place-items-center
              absolute top-1/2 -translate-y-1/2 -left-16 z-20
              bg-[var(--bg)] rounded-full border border-solid border-[var(--primary)] shadow-[var(--glow-green)]
-             w-15 h-15 cursor-pointer text-2xl active:scale-95 transition-transform'
+             w-15 h-15 cursor-pointer text-2xl active:scale-[0.97] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]'
       ><Icon name='tabler:arrow-left' class='w-5 h-5' /></button
     >
     <button
       id='swiper-next-desktop'
-      aria-label='Next project'
+      aria-label='Następny projekt'
       class='hidden lg:grid place-items-center
              absolute top-1/2 -translate-y-1/2 -right-16 z-20
              bg-[var(--bg)] rounded-full border border-solid border-[var(--primary)] shadow-[var(--glow-green)]
-             w-15 h-15 cursor-pointer text-2xl active:scale-95 transition-transform'
+             w-15 h-15 cursor-pointer text-2xl active:scale-[0.97] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]'
       ><Icon name='tabler:arrow-right' class='w-5 h-5' /></button
     >
   </div>
@@ -168,7 +162,6 @@ const projects = raw
 
   import 'swiper/css';
   import 'swiper/css/navigation';
-  import 'swiper/css/effect-fade';
 
   document.addEventListener(
     'astro:page-load',

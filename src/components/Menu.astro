@@ -13,8 +13,6 @@
     bg-[linear-gradient(180deg,#0e1621,#0b0f18)]
     border border-[#2a3b48]
     shadow-[0_20px_120px_#000c,inset_0_1px_0_#ffffff10]
-    translate-y-[6px] scale-[0.99]
-    transition-transform duration-200 ease-in-out
     animation-raiseFromCenter'
     role='dialog'
     aria-modal='true'
@@ -56,7 +54,7 @@
 <button
   name="menu-button"
   id='hamburger'
-  class='group fixed flex items-center justify-center shadow-[var(--glow-muted)] top-4 right-4 z-10 w-13 h-13 rounded-xl cursor-pointer border border-[var(--primary)] bg-[var(--bg)] tansition-all duration-300 hover:scale-105'
+  class='group fixed flex items-center justify-center shadow-[var(--glow-muted)] top-4 right-4 z-10 w-13 h-13 rounded-xl cursor-pointer border border-[var(--primary)] bg-[var(--bg)] transition-[scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-105 active:scale-[0.97]'
   aria-label='Otwórz menu'
   aria-controls='menu'
   aria-expanded='false'
@@ -81,8 +79,17 @@
     menu.classList.toggle('hidden', !open);
     menu.classList.toggle('grid', open);
     button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
     menu.setAttribute('aria-hidden', String(!open));
+    if (open) menu.querySelector('a[href]')?.focus();
   };
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
 
   const toggleOpen = () => {
     const expanded = button.getAttribute('aria-expanded') === 'true' || false;
