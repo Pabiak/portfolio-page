@@ -1,31 +1,43 @@
 ---
-import Button from "./Button.astro";
+import { Icon } from 'astro-icon/components';
+import Button from './Button.astro';
+
+const email = 'info@piotrlabiak.pl';
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Zapytanie o współpracę')}`;
 ---
 
-<section
-  id='contact'
-  class='w-full max-w-[var(--container)] px-[clamp(3rem,_6vw,_6rem)] my-10 relative mx-auto'
->
-  <h2
-    class='font-chakra text-[clamp(2rem,_4vw,_3rem)] m-0 mb-5 -tracking-tight font-bold'
+<section id='kontakt' class='relative border-t border-line overflow-hidden'>
+  <div
+    class='absolute inset-x-0 bottom-0 h-[70%] -z-10 bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,#19e68c1f,transparent)]'
+    aria-hidden='true'
   >
-    Kontakt
-  </h2>
-  <div class='panel p-[clamp(1.2rem,_4vw,_2rem)] max-w-[880px] grid place-items-center gap-4 mx-auto'   data-aos="zoom-in"
-  data-aos-delay="300">
-      <p class='text-[var(--muted)] max-w-[70ch] text-center'>
-        Masz projekt lub pytanie?
-      </p>
-      <p class='text-[var(--muted)] max-w-[70ch] mb-4 text-center'>
-         Odezwij się - odpowiadam zwykle w 24h.
-      </p>
-      <div class="w-[clamp(20ch,_60vw,_40ch)] flex flex-col gap-4">
-        <Button
-          name="contact-button"
-          href='mailto:info@piotrlabiak.pl?subject=Zapytanie%20o%20wsp%C3%B3%C5%82prac%C4%99'
-          >Skontaktuj się ze mną
-        </Button>
-        <span class="flex items-center justify-center text-center text-[var(--muted)] text-sm">info@piotrlabiak.pl</span>
-      </div>
+  </div>
+
+  <div class='container-page py-[clamp(5rem,12vw,9rem)]'>
+    <p class='label'><span class='text-neon'>// 05</span> Kontakt</p>
+
+    <h2 class='mt-4 font-display font-bold tracking-tight leading-[1.05] text-[clamp(2.5rem,7vw,5rem)] max-w-[14ch]'>
+      Masz projekt lub pytanie?
+    </h2>
+    <p class='mt-5 text-lg text-muted'>Napisz – odpowiadam zwykle w&nbsp;ciągu 24 godzin.</p>
+
+    <a
+      href={mailto}
+      class='group mt-10 inline-flex items-center gap-3 font-display font-semibold text-[clamp(1.5rem,4.5vw,2.75rem)] break-all'
+    >
+      <span class='bg-[linear-gradient(var(--color-neon),var(--color-neon))] bg-no-repeat bg-[length:0%_2px] bg-bottom transition-[background-size,color] duration-300 ease-out group-hover:bg-[length:100%_2px] group-hover:text-neon'>
+        {email}
+      </span>
+      <Icon name='tabler:arrow-up-right' class='shrink-0 w-[0.8em] h-[0.8em] text-neon' />
+    </a>
+
+    <div class='mt-12 flex flex-wrap gap-3'>
+      <Button href='https://www.linkedin.com/in/piotr-labiak/' variant='secondary' blank>
+        <Icon name='tabler:brand-linkedin' class='w-4 h-4' /> LinkedIn
+      </Button>
+      <Button href='https://github.com/pabiak' variant='secondary' blank>
+        <Icon name='tabler:brand-github' class='w-4 h-4' /> GitHub
+      </Button>
+    </div>
   </div>
 </section>

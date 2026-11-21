@@ -1,0 +1,36 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const groups = [
+  { title: 'Języki', items: ['TypeScript', 'JavaScript', 'HTML5', 'SCSS'] },
+  { title: 'Frameworki i UI', items: ['React', 'Next.js', 'Remix', 'Astro', 'Tailwind', 'MUI', 'Styled Components'] },
+  { title: 'Stan i dane', items: ['TanStack Query', 'Zustand', 'Context API'] },
+  { title: 'Testy i narzędzia', items: ['Vitest', 'Cypress', 'Vite', 'Git / GitHub / GitLab', 'Figma'] },
+  { title: 'Backend', items: ['Node.js', 'Express'] },
+];
+---
+
+<section id='stack' class='border-t border-line'>
+  <div class='container-page py-[clamp(4rem,10vw,7rem)]'>
+  <SectionHeading
+    index='04'
+    title='Stack'
+    lead='Frontend przede wszystkim – ale ze świadomością całego stosu.'
+  />
+
+  <div class='grid gap-px bg-line border border-line sm:grid-cols-2 lg:grid-cols-5'>
+    {
+      groups.map((g) => (
+        <div class='bg-bg p-6'>
+          <h3 class='label text-neon'>{g.title}</h3>
+          <ul class='mt-4 space-y-2'>
+            {g.items.map((item) => (
+              <li class='font-medium'>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  </div>
+</section>

@@ -1,0 +1,140 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { experience } from '../data/experience';
+import { noOrphans } from '../utils/typography';
+
+const period = (from: string, to: string | null) => `${from} – ${to ?? 'obecnie'}`;
+---
+
+<section id='doswiadczenie' class='border-t border-line'>
+  <div class='container-page py-[clamp(4rem,10vw,7rem)]'>
+    <SectionHeading index='01' title='Doświadczenie' />
+
+    <ol class='tree'>
+      {
+        experience.map((company, ci) => {
+          const current = company.roles.some((r) => r.to === null);
+          const last = ci === experience.length - 1;
+          return (
+            <li class:list={['company', last && 'is-last']}>
+              {/* Company row */}
+              <div class='row'>
+                <span class='when hidden md:block' />
+                <span class='rail' aria-hidden='true'>
+                  <span class:list={['node node-company', current && 'is-current']} />
+                </span>
+                <div class='pb-6'>
+                  <h3 class='font-display text-2xl font-bold leading-tight'>{company.name}</h3>
+                  {current && (
+                    <p class='mt-1 label text-neon'>Obecnie</p>
+                  )}
+                </div>
+              </div>
+
+              {/* Role rows */}
+              {company.roles.map((role, ri) => (
+                <div class:list={['row', last && ri === company.roles.length - 1 && 'is-end']}>
+                  <p class='when hidden md:block pt-0.5 font-mono text-sm text-muted text-right whitespace-nowrap'>
+                    {period(role.from, role.to)}
+                  </p>
+                  <span class='rail' aria-hidden='true'>
+                    <span class:list={['node node-role', role.to === null && 'is-current']} />
+                  </span>
+                  <div class='pb-10'>
+                    <h4 class='text-lg font-semibold leading-snug'>{role.title}</h4>
+                    <p class='mt-1 font-mono text-xs text-muted'>
+                      <span class='md:hidden block text-text/80'>{period(role.from, role.to)}</span>
+                      {role.type} · {role.location}
+                    </p>
+                    {role.description && (
+                      <ul class='mt-4 space-y-2 max-w-[42rem] text-muted'>
+                        {role.description.map((d) => (
+                          <li class='flex gap-3'>
+                            <span class='text-neon select-none' aria-hidden='true'>›</span>
+                            <span>{noOrphans(d)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {role.skills && (
+                      <p class='mt-3 font-mono text-xs text-muted/80'>{role.skills.join(' / ')}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    column-gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .row {
+      grid-template-columns: 11rem 1.75rem 1fr;
+      column-gap: 1.5rem;
+    }
+  }
+
+  /* Vertical line running through every row */
+  .rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .rail::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--color-line-strong);
+  }
+
+  /* The line ends at the very last node */
+  .is-end .rail::before {
+    bottom: auto;
+    height: 0.75rem;
+  }
+
+  .node {
+    position: relative;
+    display: block;
+    background: var(--color-bg);
+  }
+
+  .node-company {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-top: 0.45rem;
+    border: 1px solid var(--color-muted);
+    transform: rotate(45deg);
+  }
+
+  .node-role {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-line-strong);
+    box-shadow: 0 0 0 4px var(--color-bg);
+  }
+
+  .node.is-current {
+    border-color: var(--color-neon);
+    background: var(--color-neon);
+    box-shadow:
+      0 0 0 4px var(--color-bg),
+      0 0 14px var(--color-neon);
+  }
+</style>

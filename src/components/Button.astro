@@ -1,7 +1,6 @@
 ---
-interface IButtonProps {
+interface Props {
   id?: string;
-  name?: string;
   variant?: 'primary' | 'secondary';
   href?: string;
   class?: string;
@@ -9,24 +8,29 @@ interface IButtonProps {
   blank?: boolean;
 }
 
-const { id, name, variant = 'primary', href, class: className, type = 'button', blank = false }: IButtonProps = Astro.props;
+const { id, variant = 'primary', href, class: className, type = 'button', blank = false } = Astro.props;
 
-const baseClass = 'cursor-pointer w-full inline-flex gap-2 items-center justify-center px-5 py-4 rounded-[14px] no-underline text-[var(--text)] font-extrabold tracking-[0.02em] bg-gradient-to-br from-[#0b1f17] to-[#0f0b19] border border-[#24353f] transition-[translate,scale,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] select-none hover:-translate-y-[1px] active:scale-[0.97] active:duration-150 hover:shadow-[var(--glow-violet)] hover:bg-gradient-to-br hover:from-[#0e2b21] hover:to-[#150d22]';
+const base =
+  'inline-flex items-center justify-center gap-2 px-5 py-3 font-mono text-sm font-medium uppercase tracking-wider cursor-pointer select-none no-underline ' +
+  'transition-[background-color,color,border-color,box-shadow,scale] duration-200 ease-out active:scale-[0.97] active:duration-100';
 
-const variantClasses = {
-  primary: 'shadow-[var(--glow-green)]',
-  secondary: 'shadow-[var(--glow-violet)]'
-}
+const variants = {
+  // Solid neon, chamfered - the one loud element on screen
+  primary: 'chamfer bg-neon text-bg hover:bg-text',
+  secondary: 'border border-line-strong text-text hover:border-neon hover:text-neon',
+};
 
-const classes = `${baseClass} ${variantClasses[variant]} ${className ?? ''}`;
+const classes = `${base} ${variants[variant]} ${className ?? ''}`;
 ---
 
-{href ? (
-  <a {id} name={name} href={href} class={classes} target={blank ? '_blank' : '_self'} rel={blank ? 'noopener noreferrer' : undefined}>
-    <slot />
-  </a>
-) : (
-  <button {id} name={name} {type} class={classes}>
-    <slot />
-  </button>
-)}
+{
+  href ? (
+    <a {id} href={href} class={classes} target={blank ? '_blank' : undefined} rel={blank ? 'noopener noreferrer' : undefined}>
+      <slot />
+    </a>
+  ) : (
+    <button {id} {type} class={classes}>
+      <slot />
+    </button>
+  )
+}

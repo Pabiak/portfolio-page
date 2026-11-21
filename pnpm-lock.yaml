@@ -11,6 +11,9 @@ dependencies:
   '@fontsource/chakra-petch':
     specifier: ^5.3.0
     version: 5.3.0
+  '@fontsource/jetbrains-mono':
+    specifier: ^5.3.0
+    version: 5.3.0
   '@fontsource/space-grotesk':
     specifier: ^5.3.0
     version: 5.3.0
@@ -20,9 +23,6 @@ dependencies:
   '@tailwindcss/vite':
     specifier: ^4.1.11
     version: 4.1.11(vite@6.3.5)
-  aos:
-    specifier: ^2.3.4
-    version: 2.3.4
   astro:
     specifier: ^5.12.9
     version: 5.12.9(typescript@5.9.2)
@@ -32,9 +32,6 @@ dependencies:
   sharp:
     specifier: ^0.34.3
     version: 0.34.3
-  swiper:
-    specifier: ^12.0.3
-    version: 12.0.3
   tailwindcss:
     specifier: ^4.1.11
     version: 4.1.11
@@ -406,6 +403,10 @@ packages:
 
   /@fontsource/chakra-petch@5.3.0:
     resolution: {integrity: sha512-QZvbM/q2R6n1pg2x+TJPftZmBNS+ADU37L4Z4L/6UJIz+JZ/SRaEf8usPFRiP7Ht28sIideMu/Bm1SnGlSrwNw==}
+    dev: false
+
+  /@fontsource/jetbrains-mono@5.3.0:
+    resolution: {integrity: sha512-fqDfB5I9f1p1TV486aUgB9t8zP84P0O1FtQR5Ol9vjwPy+S+EIGlVYm1cvj2W5shcZMTg2nZFdVMoH5wFu8a1A==}
     dev: false
 
   /@fontsource/space-grotesk@5.3.0:
@@ -1381,14 +1382,6 @@ packages:
       picomatch: 2.3.1
     dev: false
 
-  /aos@2.3.4:
-    resolution: {integrity: sha512-zh/ahtR2yME4I51z8IttIt4lC1Nw0ktsFtmeDzID1m9naJnWXhCoARaCgNOGXb5CLy3zm+wqmRAEgMYB5E2HUw==}
-    dependencies:
-      classlist-polyfill: 1.2.0
-      lodash.debounce: 4.0.8
-      lodash.throttle: 4.1.1
-    dev: false
-
   /arg@5.0.2:
     resolution: {integrity: sha512-PYjyFOLKQ9y57JvQ6QLo8dAgNqswh8M1RMJYdQduT6xbWSgK36P/Z/v+p888pM69jMMfS8Xd8F6I1kQ/I9HUGg==}
     dev: false
@@ -1667,10 +1660,6 @@ packages:
   /ci-info@4.3.0:
     resolution: {integrity: sha512-l+2bNRMiQgcfILUi33labAZYIWlH1kWDp+ecNo5iisRKrbm0xcRyCww71/YU0Fkw0mAFpz9bJayXPjey6vkmaQ==}
     engines: {node: '>=8'}
-    dev: false
-
-  /classlist-polyfill@1.2.0:
-    resolution: {integrity: sha512-GzIjNdcEtH4ieA2S8NmrSxv7DfEV5fmixQeyTmqmRmRJPGpRBaSnA2a0VrCjyT8iW8JjEdMbKzDotAJf+ajgaQ==}
     dev: false
 
   /cli-boxes@3.0.0:
@@ -2581,14 +2570,6 @@ packages:
       mlly: 1.8.0
       pkg-types: 2.3.0
       quansync: 0.2.11
-    dev: false
-
-  /lodash.debounce@4.0.8:
-    resolution: {integrity: sha512-FT1yDzDYEoYWhnSGnpE/4Kj1fLZkDFyqRb7fNt6FdYOSxlUWAtp42Eh6Wb0rGIv/m9Bgo7x4GhQbm5Ys4SG5ow==}
-    dev: false
-
-  /lodash.throttle@4.1.1:
-    resolution: {integrity: sha512-wIkUCfVKpVsWo3JSZlc+8MB5it+2AN5W8J7YVMST30UrvcQNZ1Okbj+rbVniijTWE6FGYy4XJq/rHkas8qJMLQ==}
     dev: false
 
   /longest-streak@3.1.0:
@@ -3688,11 +3669,6 @@ packages:
       css-what: 6.2.2
       csso: 5.0.5
       picocolors: 1.1.1
-    dev: false
-
-  /swiper@12.0.3:
-    resolution: {integrity: sha512-BHd6U1VPEIksrXlyXjMmRWO0onmdNPaTAFduzqR3pgjvi7KfmUCAm/0cj49u2D7B0zNjMw02TSeXfinC1hDCXg==}
-    engines: {node: '>= 4.7.0'}
     dev: false
 
   /tailwindcss@4.1.11:

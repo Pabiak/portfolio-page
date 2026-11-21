@@ -1,99 +1,104 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-bg: #08090c;
+  --color-surface: #0d1015;
+  --color-surface-2: #12161d;
+  --color-line: #1e252e;
+  --color-line-strong: #2c3541;
+  --color-text: #e8ecef;
+  --color-muted: #8d98a5;
+  --color-neon: #19e68c;
+  --color-neon-dim: #10c86f;
+  --color-violet: #b07cff;
+
+  --font-display: 'Chakra Petch', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 :root {
-  --bg: #07080d;
-  --bg-2: #0b0f16;
-  --bg-3: #0a0e14;
-  --overlay: #00000080;
-  --text: #e6ffe8;
-  --text-white: #eafff3;
-  --muted: #98cbb0;
-  --primary: #10c86f;
-  --accent: #8f00ff;
-  --accent-soft: #a66cff;
-  --gold: #d4af37;
-
-  --radius: 18px;
-  --container: clamp(1040px, 94vw, 1600px);
-  --noise-opacity: 0.06;
-
-  /* Neon glows */
-  --glow-green: 0 0 1px #10c86f, 0 0 8px #10c86f, 0 0 28px #10c86f55;
-  --glow-violet: 0 0 1px #8f00ff, 0 0 10px #8f00ff, 0 0 32px #8f00ff66;
-  --glow-gold: 0 0 1px #d4af37, 0 0 10px #d4af3770, 0 0 26px #d4af3733;
-  --glow-muted: 0 0 1px #98cbb0, 0 0 8px #98cbb0, 0 0 28px #98cbb055;
-
-  /* Fonts */
-  --font-chakra: 'Chakra Petch', sans-serif;
+  --container: 1200px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --nav-h: 4rem;
+  --glow-neon: 0 0 0 1px #19e68c, 0 0 18px #19e68c55;
+  /* Chamfered corner - the one "cyberpunk" shape used across the site */
+  --chamfer: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
 
-.font-chakra {
-  font-family: var(--font-chakra);
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem;
-  border-radius: 9999px;
-  font-size: 0.875rem;
-  color: #ceffe1;
-  font-weight: bold;
-  background-color: #0c2016;
-  border: 1px solid #215a3c;
-  box-shadow: var(--glow-green);
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-.panel {
-  position: relative;
-  border-radius: var(--radius);
-  background: linear-gradient(180deg, #0a1219, #070b11);
-  border: 1px solid #1f2a35;
-  box-shadow: 0 10px 40px #0008, inset 0 1px 0 #ffffff0b;
+/* Faint HUD grid, fading out below the hero */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, #ffffff07 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(to bottom, #ffffff07 1px, transparent 1px) 0 0 / 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
 }
 
-.tech {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0.9rem;
-  text-align: center;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #18112a, #0f1624);
-  border: 1px solid #2e2150;
-  color: #eedcff;
-  font-weight: 800;
-  text-shadow: 0 0 6px #6500ff88;
-  box-shadow: var(--glow-violet);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+::selection {
+  background: var(--color-neon);
+  color: var(--color-bg);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .tech:hover {
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 0 1px var(--accent-soft), 0 0 12px var(--accent-soft),
-      0 0 32px #a66cff66;
-  }
+:focus-visible {
+  outline: 2px solid var(--color-neon);
+  outline-offset: 3px;
 }
 
-@keyframes raiseFromCenter {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.96);
-  }
+.container-page {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-.animation-raiseFromCenter {
-  animation: raiseFromCenter 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+/* "// 01" style label */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.chamfer {
+  clip-path: var(--chamfer);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-property: opacity, color, background-color, border-color !important;
   }
 }

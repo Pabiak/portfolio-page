@@ -1,47 +1,40 @@
-<section
-  id='about'
-  class='w-full max-w-[var(--container)] px-[clamp(3rem,_6vw,_6rem)] my-10 relative mx-auto'
-  data-aos="fade-up"
-  data-aos-delay="200"
->
-  <h2
-    class='font-chakra text-[clamp(2rem,_4vw,_3rem)] m-0 mb-5 -tracking-tight font-bold'
-  >
-    O mnie
-  </h2>
-  <p class='text-[var(--muted)] max-w-[70ch] mb-4'>
-    Inżynier oprogramowania, który łączy pasję do technologii z dbałością o
-    detale.
-  </p>
-  <div class='panel p-10 text-justify space-y-4 text-pretty hyphens-auto'>
-    <p>
-      Jestem frontend developerem z doświadczeniem w tworzeniu aplikacji webowych, które łączą wydajność, intuicyjność i estetykę. Potrafię zadbać zarówno o stronę wizualną, jak i techniczną projektu, dzięki czemu dostarczam rozwiązania, które są nie tylko atrakcyjne, ale też skalowalne i niezawodne.
-    </p>
-    <p>
-      Współpraca ze mną to gwarancja zaangażowania, dbałości o szczegóły i terminowości. Chętnie podejmuję się nowych wyzwań i proponuję rozwiązania dopasowane do indywidualnych potrzeb klienta.
-    </p>
-    <p>
-      Poza frontendem interesuję się również backendem i nowymi technologiami, co pozwala mi patrzeć na projekty całościowo. 
-    </p>
-    <p>
-      Obecnie skupiam się głównie na Frontendzie, pracując z TypeScriptem i
-      Reactem
-    </p>
+---
+import SectionHeading from './SectionHeading.astro';
+import { noOrphans } from '../utils/typography';
+
+const paragraphs = [
+  'Jestem frontend developerem. Na co dzień pracuję w sektorze bankowym – rozwijam i modernizuję systemy wewnętrzne, a starsze aplikacje przenoszę na nowoczesny stack: TypeScript, React, Next.js i Tailwind CSS.',
+  'Skończyłem informatykę stosowaną (inżynier) oraz informatykę i inżynierię danych (magister). Po godzinach tworzę strony dla firm – w Astro, Next.js albo WordPressie – i rozwijam własne projekty, od bota na Discorda po inteligentną doniczkę na ESP8266.',
+  'Lubię śledzić nowe technologie i sprawdzać je w praktyce. Poza kodem czytam kryminały, układam kostkę Rubika i chodzę na siłownię.',
+].map(noOrphans);
+
+const facts = [
+  { label: 'Doświadczenie', value: 'od 2022' },
+  { label: 'Główny stack', value: 'TypeScript, React, Next.js' },
+  { label: 'Wykształcenie', value: 'inż. + mgr informatyki' },
+  { label: 'Lokalizacja', value: 'Poznań' },
+];
+---
+
+<section id='o-mnie' class='border-t border-line'>
+  <div class='container-page py-[clamp(4rem,10vw,7rem)]'>
+  <SectionHeading index='03' title='O mnie' />
+
+  <div class='grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20'>
+    <div class='max-w-[40rem] space-y-5 text-lg leading-relaxed text-pretty'>
+      {paragraphs.map((p, i) => <p class={i === 0 ? 'text-text' : 'text-muted'}>{p}</p>)}
+    </div>
+
+    <dl class='self-start border-l border-line pl-6 space-y-6'>
+      {
+        facts.map((f) => (
+          <div>
+            <dt class='label'>{f.label}</dt>
+            <dd class='mt-1 font-display text-lg font-semibold'>{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
   </div>
 </section>
-
-<script is:inline>
-  function fixWidows(selector) {
-  const container = document.querySelector(selector);
-  if (!container) return;
-  container.innerHTML = container.innerHTML.replace(
-    /(\s)([aiouwz]|na)(\s)/gi,
-    (match, spaceBefore, word, spaceAfter) =>
-      `${spaceBefore}${word}&nbsp;`
-  );
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  fixWidows(".panel");
-});
-</script>

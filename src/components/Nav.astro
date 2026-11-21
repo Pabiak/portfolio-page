@@ -1,0 +1,113 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const links = [
+  { href: '#doswiadczenie', label: 'Doświadczenie' },
+  { href: '#projekty', label: 'Projekty' },
+  { href: '#o-mnie', label: 'O mnie' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#kontakt', label: 'Kontakt' },
+];
+---
+
+<header class='sticky top-0 z-20 h-(--nav-h) border-b border-line bg-bg/80 backdrop-blur-md'>
+  <nav class='container-page h-full flex items-center justify-between' aria-label='Główna nawigacja'>
+    <a href='#top' class='font-display font-bold text-xl tracking-wide hover:text-neon transition-colors'>
+      Piotr Łabiak<span class='text-neon' aria-hidden='true'>_</span>
+    </a>
+
+    <ul class='hidden lg:flex items-center gap-8'>
+      {
+        links.map((l, i) => (
+          <li>
+            <a
+              href={l.href}
+              data-nav-link
+              class='group font-mono text-sm text-muted hover:text-text transition-colors aria-[current=true]:text-neon'
+            >
+              <span class='text-line-strong group-aria-[current=true]:text-neon'>0{i + 1}.</span> {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <button
+      id='nav-toggle'
+      type='button'
+      class='group lg:hidden grid place-items-center w-10 h-10 -mr-2 text-text cursor-pointer active:scale-[0.97] transition-[scale] duration-100'
+      aria-controls='nav-mobile'
+      aria-expanded='false'
+      aria-label='Otwórz menu'
+    >
+      <Icon name='tabler:menu-2' class='w-6 h-6 group-aria-expanded:hidden' />
+      <Icon name='tabler:x' class='w-6 h-6 hidden group-aria-expanded:block' />
+    </button>
+  </nav>
+
+  <div id='nav-mobile' class='nav-mobile lg:hidden hidden absolute inset-x-0 top-full border-b border-line bg-bg'>
+    <ul class='container-page py-4 grid'>
+      {
+        links.map((l, i) => (
+          <li>
+            <a href={l.href} class='flex items-baseline gap-3 py-3 font-display text-2xl font-semibold border-b border-line last:border-0'>
+              <span class='font-mono text-sm text-neon'>0{i + 1}.</span>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<style>
+  .nav-mobile:not(.hidden) {
+    animation: nav-in 200ms var(--ease-out);
+  }
+
+  @keyframes nav-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('nav-toggle')!;
+  const panel = document.getElementById('nav-mobile')!;
+
+  const setOpen = (open: boolean) => {
+    panel.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+  };
+
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // Highlight the section currently in view
+  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        navLinks.forEach((a) =>
+          a.setAttribute('aria-current', String(a.getAttribute('href') === `#${entry.target.id}`)),
+        );
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  navLinks.forEach((a) => {
+    const section = document.querySelector(a.getAttribute('href')!);
+    if (section) observer.observe(section);
+  });
+</script>

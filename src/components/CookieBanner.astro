@@ -9,19 +9,19 @@ import Button from './Button.astro';
   aria-label='Zgoda na pliki cookies'
 >
   <div
-    class='panel p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4'
+    class='border border-line-strong bg-surface/95 backdrop-blur-md shadow-[0_20px_60px_#000a] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4'
   >
-    <p class='text-[var(--muted)] text-sm leading-relaxed'>
+    <p class='text-muted text-sm leading-relaxed'>
       Strona używa plików cookies (Microsoft Clarity) do analizy ruchu.
       Klikając „Akceptuję”, zgadzasz się na ich użycie.
       <a
-        class='underline underline-offset-4 hover:text-[var(--text)]'
+        class='underline underline-offset-4 hover:text-neon'
         href='https://privacy.microsoft.com/privacystatement'
         target='_blank'
         rel='noopener noreferrer'>Więcej</a
       >
     </p>
-    <Button id='cookie-accept' class='!py-3 sm:!w-auto shrink-0'>Akceptuję</Button>
+    <Button id='cookie-accept' class='shrink-0'>Akceptuję</Button>
   </div>
 </div>
 

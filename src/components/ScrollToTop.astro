@@ -2,42 +2,45 @@
 import { Icon } from 'astro-icon/components';
 ---
 
-<button
-  name='scrollToTop'
+<a
   id='scroll-to-top'
+  href='#top'
   aria-label='Przewiń do góry'
-  class='flex items-center justify-center w-15 h-15 rounded-full bg-[var(--bg)] border border-[var(--primary)] text-white shadow-[var(--glow-muted)] fixed bottom-5 right-5 cursor-pointer transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-105 active:scale-[0.97] opacity-0 pointer-events-none z-10'
+  class='scroll-top fixed z-20 right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] grid place-items-center w-12 h-12 border border-line-strong bg-bg/80 backdrop-blur-md text-text hover:border-neon hover:text-neon hover:shadow-[0_0_24px_-6px_#19e68c] active:scale-[0.97]'
+  data-hidden
 >
-  <Icon name='tabler:arrow-up' class='w-7 h-7' />
-</button>
+  <Icon name='tabler:arrow-up' class='w-5 h-5' />
+</a>
 
-<script is:inline>
-  const scrollToTopButton = document.getElementById('scroll-to-top');
-  const homeSection = document.getElementById('home');
+<style>
+  .scroll-top {
+    transition:
+      opacity 200ms var(--ease-out),
+      translate 200ms var(--ease-out),
+      scale 100ms var(--ease-out),
+      color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const passedAbout =
-          !entry.isIntersecting && entry.boundingClientRect.top < 0;
+  .scroll-top[data-hidden] {
+    opacity: 0;
+    translate: 0 8px;
+    pointer-events: none;
+  }
+</style>
 
-        scrollToTopButton.classList.toggle('opacity-100', passedAbout);
-        scrollToTopButton.classList.toggle('opacity-0', !passedAbout);
-        scrollToTopButton.classList.toggle('pointer-events-none', !passedAbout);
-      });
-    },
-    { threshold: 0 }
-  );
+<script>
+  const button = document.getElementById('scroll-to-top')!;
+  const hero = document.getElementById('top');
 
-  observer.observe(homeSection);
-
-  scrollToTopButton.addEventListener('click', () => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-    });
-  });
+  // Show the button once the hero has scrolled out of view
+  if (hero) {
+    new IntersectionObserver(([entry]) => {
+      const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      button.toggleAttribute('data-hidden', !passed);
+      if (passed) button.removeAttribute('tabindex');
+      else button.setAttribute('tabindex', '-1');
+    }).observe(hero);
+  }
 </script>

@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+import PabiakImg from '../assets/pabiak.webp';
+import Button from './Button.astro';
+
+const projectCount = (await getCollection('projects')).length;
+
+const stats = [
+  { label: 'Na co dzień', value: 'React · TypeScript' },
+  { label: 'Doświadczenie', value: 'od 2022' },
+  { label: 'Projekty', value: String(projectCount) },
+  { label: 'Odpowiedź', value: 'do 24 h' },
+];
+---
+
+<section id='top' class='hero relative'>
+  <div
+    class='absolute inset-x-0 -top-(--nav-h) h-[85%] -z-10 pointer-events-none bg-[radial-gradient(ellipse_55%_60%_at_20%_0%,#19e68c2e,transparent)]'
+    aria-hidden='true'
+  >
+  </div>
+  <div class='container-page grid gap-12 md:grid-cols-[1fr_auto] md:items-center pt-[clamp(3rem,10vh,7rem)] pb-14'>
+    <div class='max-w-[40rem]'>
+      <h1 class='hero-in font-display font-bold leading-[0.95] tracking-tight text-[clamp(3rem,9vw,6.25rem)]' style='--i: 0'>
+        Piotr<br /><span class='text-neon [text-shadow:0_0_32px_#19e68c40]'>Łabiak</span>
+      </h1>
+
+      <p class='hero-in mt-6 text-[clamp(1.125rem,2vw,1.35rem)] leading-relaxed text-muted text-pretty' style='--i: 2'>
+        <span class='text-text'>Frontend developer.</span>
+        Tworzę strony i&nbsp;aplikacje webowe, które są szybkie, czytelne i&nbsp;dopracowane w&nbsp;detalach – od stron firmowych po systemy dla bankowości.
+      </p>
+
+      <div class='hero-in mt-9 flex flex-wrap gap-3' style='--i: 3'>
+        <Button href='#projekty'>
+          Zobacz projekty <Icon name='tabler:arrow-right' class='w-4 h-4' />
+        </Button>
+        <Button href='#kontakt' variant='secondary'>Napisz do mnie</Button>
+      </div>
+    </div>
+
+    <figure class='hero-in hud-frame relative justify-self-center md:justify-self-end w-[min(14rem,60vw)] md:w-[18rem] lg:w-[22rem]' style='--i: 2'>
+      <Image
+        src={PabiakImg}
+        alt='Ilustracja: Piotr przy laptopie'
+        widths={[300, 600, 900]}
+        sizes='(max-width: 768px) 60vw, 352px'
+        loading='eager'
+        class='block w-full h-auto'
+      />
+      <figcaption class='label absolute -bottom-7 left-0'>// pabiak.exe</figcaption>
+    </figure>
+  </div>
+
+  <div class='container-page pb-[clamp(3rem,8vw,5rem)]'>
+    <dl class='hero-in grid grid-cols-2 md:grid-cols-4 gap-px bg-line border border-line' style='--i: 4'>
+      {
+        stats.map((s) => (
+          <div class='bg-bg px-5 py-5'>
+            <dt class='label'>{s.label}</dt>
+            <dd class='mt-1 font-display text-xl font-semibold'>{s.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  /* One choreographed entrance, only above the fold */
+  .hero-in {
+    animation: hero-in 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i) * 70ms + 80ms);
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  /* HUD corner brackets around the portrait */
+  .hud-frame {
+    padding: 0.75rem;
+    background:
+      linear-gradient(var(--color-neon), var(--color-neon)) top left / 20px 2px,
+      linear-gradient(var(--color-neon), var(--color-neon)) top left / 2px 20px,
+      linear-gradient(var(--color-neon), var(--color-neon)) bottom right / 20px 2px,
+      linear-gradient(var(--color-neon), var(--color-neon)) bottom right / 2px 20px,
+      linear-gradient(var(--color-line-strong), var(--color-line-strong)) top right / 20px 1px,
+      linear-gradient(var(--color-line-strong), var(--color-line-strong)) top right / 1px 20px,
+      linear-gradient(var(--color-line-strong), var(--color-line-strong)) bottom left / 20px 1px,
+      linear-gradient(var(--color-line-strong), var(--color-line-strong)) bottom left / 1px 20px;
+    background-repeat: no-repeat;
+  }
+
+  .hud-frame :global(img) {
+    border: 1px solid var(--color-line);
+  }
+</style>

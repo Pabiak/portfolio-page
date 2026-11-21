@@ -18,9 +18,14 @@ export default defineConfig({
   integrations: [sitemap(), icon({
     include: {
       tabler: [
+        'arrow-up',
+        'arrow-up-right',
         'arrow-right',
-        'arrow-left',
-        'arrow-up'
+        'brand-github',
+        'brand-linkedin',
+        'mail',
+        'menu-2',
+        'x',
       ]
     }
   })],

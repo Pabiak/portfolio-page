@@ -1,24 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
 import About from '../components/About.astro';
-import Technologies from '../components/Technologies.astro';
+import Stack from '../components/Stack.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
-import Menu from '../components/Menu.astro';
-import Projects from '../components/Projects.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
 ---
 
 <Layout>
-  <Header />
-  <main class='flex flex-col gap-10'>
-    <Menu />
-    <About />
-    <Technologies />
+  <a href='#doswiadczenie' class='sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-neon focus:text-bg focus:px-4 focus:py-2 font-mono text-sm'>
+    Przejdź do treści
+  </a>
+  <Nav />
+  <main>
+    <Hero />
+    <Experience />
     <Projects />
+    <About />
+    <Stack />
     <Contact />
-    <Footer />
-    <ScrollToTop />
   </main>
+  <Footer />
+  <ScrollToTop />
 </Layout>
