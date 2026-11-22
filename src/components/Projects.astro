@@ -18,7 +18,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <section id='projekty' class='container-page py-[clamp(4rem,10vw,7rem)]'>
   <SectionHeading
-    index='02'
     title='Projekty'
     lead='Strony realizowane dla firm i projekty, które robię po godzinach, żeby sprawdzić nowe technologie.'
   />
@@ -34,7 +33,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             rel='noopener noreferrer'
             class='project-card group flex flex-col h-full border border-line bg-surface transition-[border-color,box-shadow] duration-200 ease-out hover:border-neon/60 hover:shadow-[0_0_32px_-8px_#19e68c55]'
           >
-            <div class='relative aspect-[16/10] overflow-hidden border-b border-line bg-surface-2'>
+            <div class='relative aspect-[23/10] overflow-hidden border-b border-line bg-surface-2'>
               <Image
                 src={p.data.image}
                 alt={p.data.imageAlt}

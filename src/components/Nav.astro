@@ -1,6 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
-
 const links = [
   { href: '#doswiadczenie', label: 'Doświadczenie' },
   { href: '#projekty', label: 'Projekty' },
@@ -18,14 +16,14 @@ const links = [
 
     <ul class='hidden lg:flex items-center gap-8'>
       {
-        links.map((l, i) => (
+        links.map((l) => (
           <li>
             <a
               href={l.href}
               data-nav-link
-              class='group font-mono text-sm text-muted hover:text-text transition-colors aria-[current=true]:text-neon'
+              class='font-mono text-sm text-muted hover:text-text transition-colors aria-[current=true]:text-neon'
             >
-              <span class='text-line-strong group-aria-[current=true]:text-neon'>0{i + 1}.</span> {l.label}
+              {l.label}
             </a>
           </li>
         ))
@@ -40,18 +38,20 @@ const links = [
       aria-expanded='false'
       aria-label='Otwórz menu'
     >
-      <Icon name='tabler:menu-2' class='w-6 h-6 group-aria-expanded:hidden' />
-      <Icon name='tabler:x' class='w-6 h-6 hidden group-aria-expanded:block' />
+      <span class='burger' aria-hidden='true'>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
     </button>
   </nav>
 
   <div id='nav-mobile' class='nav-mobile lg:hidden hidden absolute inset-x-0 top-full border-b border-line bg-bg'>
     <ul class='container-page py-4 grid'>
       {
-        links.map((l, i) => (
-          <li>
-            <a href={l.href} class='flex items-baseline gap-3 py-3 font-display text-2xl font-semibold border-b border-line last:border-0'>
-              <span class='font-mono text-sm text-neon'>0{i + 1}.</span>
+        links.map((l) => (
+          <li class='border-b border-line last:border-0'>
+            <a href={l.href} class='block py-3 font-display text-2xl font-semibold'>
               {l.label}
             </a>
           </li>
@@ -62,6 +62,53 @@ const links = [
 </header>
 
 <style>
+  /* Three bars that morph into an X */
+  .burger {
+    position: relative;
+    display: block;
+    width: 1.5rem;
+    height: 1rem;
+  }
+
+  .burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 250ms var(--ease-out),
+      top 250ms var(--ease-out),
+      opacity 150ms ease;
+  }
+
+  .burger span:nth-child(1) {
+    top: 0;
+  }
+
+  .burger span:nth-child(2) {
+    top: calc(50% - 1px);
+  }
+
+  .burger span:nth-child(3) {
+    top: calc(100% - 2px);
+  }
+
+  [aria-expanded='true'] .burger span:nth-child(1) {
+    top: calc(50% - 1px);
+    transform: rotate(45deg);
+  }
+
+  [aria-expanded='true'] .burger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  [aria-expanded='true'] .burger span:nth-child(3) {
+    top: calc(50% - 1px);
+    transform: rotate(-45deg);
+  }
+
   .nav-mobile:not(.hidden) {
     animation: nav-in 200ms var(--ease-out);
   }

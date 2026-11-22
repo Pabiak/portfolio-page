@@ -24,8 +24,6 @@ export default defineConfig({
         'brand-github',
         'brand-linkedin',
         'mail',
-        'menu-2',
-        'x',
       ]
     }
   })],
