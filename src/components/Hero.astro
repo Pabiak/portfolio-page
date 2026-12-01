@@ -1,18 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import { getCollection } from 'astro:content';
 import PabiakImg from '../assets/pabiak.webp';
 import Button from './Button.astro';
-
-const projectCount = (await getCollection('projects')).length;
-
-const stats = [
-  { label: 'Na co dzień', value: 'React · TypeScript' },
-  { label: 'Doświadczenie', value: 'od 2022' },
-  { label: 'Projekty', value: String(projectCount) },
-  { label: 'Odpowiedź', value: 'do 24 h' },
-];
 ---
 
 <section id='top' class='hero relative'>
@@ -21,15 +11,15 @@ const stats = [
     aria-hidden='true'
   >
   </div>
-  <div class='container-page grid gap-12 md:grid-cols-[1fr_auto] md:items-center pt-[clamp(3rem,10vh,7rem)] pb-14'>
+  <div class='container-page grid gap-12 md:grid-cols-[1fr_auto] md:items-center pt-[clamp(3rem,10vh,7rem)] pb-[clamp(4rem,10vw,7rem)]'>
     <div class='max-w-[40rem]'>
       <h1 class='hero-in font-display font-bold leading-[0.95] tracking-tight text-[clamp(3rem,9vw,6.25rem)]' style='--i: 0'>
         Piotr<br /><span class='text-neon [text-shadow:0_0_32px_#19e68c40]'>Łabiak</span>
       </h1>
 
       <p class='hero-in mt-6 text-[clamp(1.125rem,2vw,1.35rem)] leading-relaxed text-muted text-pretty' style='--i: 2'>
-        <span class='text-text'>Frontend developer.</span>
-        Tworzę strony i&nbsp;aplikacje webowe, które są szybkie, czytelne i&nbsp;dopracowane w&nbsp;detalach – od stron firmowych po systemy dla bankowości.
+        <span class='text-text'>Frontend developer z&nbsp;Poznania.</span>
+        Na co dzień pracuję nad systemami w&nbsp;sektorze bankowym, a&nbsp;po godzinach robię strony dla firm.
       </p>
 
       <div class='hero-in mt-9 flex flex-wrap gap-3' style='--i: 3'>
@@ -51,19 +41,6 @@ const stats = [
       />
       <figcaption class='label absolute -bottom-7 left-0'>// pabiak.exe</figcaption>
     </figure>
-  </div>
-
-  <div class='container-page pb-[clamp(3rem,8vw,5rem)]'>
-    <dl class='hero-in grid grid-cols-2 md:grid-cols-4 gap-px bg-line border border-line' style='--i: 4'>
-      {
-        stats.map((s) => (
-          <div class='bg-bg px-5 py-5'>
-            <dt class='label'>{s.label}</dt>
-            <dd class='mt-1 font-display text-xl font-semibold'>{s.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
   </div>
 </section>
 
